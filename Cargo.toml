@@ -1,0 +1,42 @@
+[package]
+name = "cindershred"
+version = "2.0.0"
+edition = "2021"
+rust-version = "1.95"
+license = "MIT"
+description = "A small, fast file shredder for Windows"
+
+[dependencies]
+eframe = { version = "0.37", default-features = false, features = ["glow", "default_fonts"] }
+egui_extras = "0.37"
+rfd = { version = "0.18", default-features = false, features = ["xdg-portal"] }
+getrandom = "0.3"
+
+[target.'cfg(windows)'.dependencies]
+windows-registry = "0.6"
+self-replace = "1.5"
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Storage_FileSystem"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+eframe = { version = "0.37", default-features = false, features = ["glow", "default_fonts", "x11"] }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[build-dependencies]
+winresource = "0.1"
+
+[package.metadata.winresource]
+ProductName = "CinderShred"
+FileDescription = "CinderShred"
+OriginalFilename = "cindershred.exe"
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

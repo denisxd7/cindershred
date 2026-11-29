@@ -1,0 +1,54 @@
+# Local release tools and notes (not published)
+release.ps1
+RELEASING.md
+build.bat
+
+# Build output
+/target
+/dist
+*.exe
+*.pdb
+*.rs.bk
+
+# Loose copies; the build creates assets/cindershred.ico
+/cindershred.ico
+/preview.png
+/README-header.md
+
+# Logs, dumps, temporary and backup files
+*.log
+*.dmp
+*.tmp
+*.bak
+*.orig
+*.swp
+*~
+
+# Editor, IDE and AI assistant settings
+.vscode/
+.idea/
+.vs/
+.claude/
+.cursor/
+*.code-workspace
+*.sublime-project
+*.sublime-workspace
+
+# System clutter
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+
+# Secrets and signing keys
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Archives
+*.zip
+*.7z
+*.rar
